@@ -9,16 +9,18 @@ echo   =============================================
 echo.
 
 set "PY="
-py -3 -c "import sys" >nul 2>&1 && set "PY=py -3"
-if not defined PY python -c "import sys" >nul 2>&1 && set "PY=python"
+set "PYW="
+py -3 -c "import sys" >nul 2>&1 && set "PY=py -3" && set "PYW=pyw -3"
+if not defined PY python -c "import sys" >nul 2>&1 && set "PY=python" && set "PYW=pythonw"
 set "PYLOCAL=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
-if not defined PY if exist "%PYLOCAL%" set "PY="%PYLOCAL%""
+set "PYWLOCAL=%LOCALAPPDATA%\Programs\Python\Python312\pythonw.exe"
+if not defined PY if exist "%PYLOCAL%" set "PY="%PYLOCAL%"" && set "PYW="%PYWLOCAL%""
 if not defined PY (
   echo [..] Python is not installed - installing it automatically now...
   echo      This happens only once and may take 1-3 minutes. Please wait.
   echo.
   winget install -e --id Python.Python.3.12 --scope user --silent --accept-package-agreements --accept-source-agreements
-  if exist "%PYLOCAL%" set "PY="%PYLOCAL%""
+  if exist "%PYLOCAL%" set "PY="%PYLOCAL%"" && set "PYW="%PYWLOCAL%""
 )
 if not defined PY (
   echo.
@@ -45,6 +47,12 @@ if errorlevel 1 (
   )
 )
 echo [OK] Libraries ready.
+rem Open the app without a console window: the windowless twin of the Python we found
+if defined PYW (
+  echo [..] Starting Inferno Bin...  look at the bottom-right corner of your screen.
+  start "" %PYW% "%~dp0inferno_bin.py"
+  exit /b 0
+)
 echo [..] Starting Inferno Bin...  look at the bottom-right corner of your screen.
 echo.
 %PY% inferno_bin.py

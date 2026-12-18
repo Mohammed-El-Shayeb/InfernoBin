@@ -76,11 +76,11 @@ except ImportError:  # pragma: no cover
 # ─────────────────────────── Identity ───────────────────────────
 APP_NAME = "Inferno Bin"
 APP_ID = "InfernoBin"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 AUTHOR = "Mohammed El-Shayeb"
 AUTHOR_AR = "محمد الشايب"
 AUTHOR_TITLE = "Computer Vision & AI Engineer"
-AUTHOR_EMAIL = "mohammed.el.shayeb.ai@gmail.com"
+AUTHOR_WEBSITE = "https://mohammed-el-shayeb.com"
 AUTHOR_LINKEDIN = "https://www.linkedin.com/in/mohammed-el-shayeb"
 COPYRIGHT = f"© 2026 {AUTHOR}. All rights reserved."
 
@@ -1129,7 +1129,7 @@ class AboutDialog(QDialog):
         lbl(tr["by"], "color: #9c8a64; font-size: 9pt; margin-top: 8px;")
         lbl(f"{AUTHOR}  •  {AUTHOR_AR}", "color: #ffe3a3; font-size: 13pt; font-weight: bold;")
         lbl(AUTHOR_TITLE, "color: #c9b88f;")
-        link = lbl(f'<a style="color:#e3b65a;" href="mailto:{AUTHOR_EMAIL}">{AUTHOR_EMAIL}</a>'
+        link = lbl(f'<a style="color:#e3b65a;" href="{AUTHOR_WEBSITE}">mohammed-el-shayeb.com</a>'
                    f'&nbsp;&nbsp;|&nbsp;&nbsp;<a style="color:#e3b65a;" href="{AUTHOR_LINKEDIN}">LinkedIn</a>',
                    "margin-top: 4px;")
         link.setOpenExternalLinks(True)

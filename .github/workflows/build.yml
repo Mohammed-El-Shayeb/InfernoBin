@@ -3,7 +3,7 @@ name: Build Windows EXE
 on:
   push:
     branches: [main]
-    paths: ["inferno_bin.py", "assets/**", "version_info.txt", "requirements.txt", ".github/workflows/build.yml"]
+    paths: ["inferno_bin.py", "assets/**", "version_info.txt", "requirements.txt"]
   workflow_dispatch:
 
 permissions:
@@ -74,5 +74,8 @@ jobs:
             Windows SmartScreen may show *"Windows protected your PC"* because the app is new and not code-signed.
             Click **More info** → **Run anyway**. You only need to do this once.
 
+            ### 🌐 Learn more
+            Website, how to use and FAQ: https://mohammed-el-shayeb.github.io/InfernoBin/
+
             ---
-            Designed & Developed by **Mohammed El-Shayeb**, Computer Vision & AI Engineer
+            Designed & Developed by **Mohammed El-Shayeb**, Computer Vision & AI Engineer · [mohammed-el-shayeb.com](https://mohammed-el-shayeb.com)
